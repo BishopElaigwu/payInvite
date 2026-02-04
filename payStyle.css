@@ -1,0 +1,246 @@
+:root{
+  --card: rgba(255,255,255,0.88);
+  --text:#151515;
+  --muted: rgba(0,0,0,0.62);
+
+  --shadow: 0 22px 70px rgba(0,0,0,0.20);
+
+  --yes:#ff3b6b;
+  --yesHover:#ff245c;
+
+  --no:#1f1f1f;
+  --ring: rgba(255, 59, 107, 0.35);
+}
+
+/* Base */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  overflow-x:hidden;
+  background:#000; /* slideshow sits behind */
+}
+
+/* ✅ Fullscreen background slideshow */
+.bg-slideshow{
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: #000;
+}
+
+.bg-slide{
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.2s ease, transform 6s ease;
+  will-change: opacity, transform;
+}
+
+.bg-slide.is-active{
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+/* ✅ Dark overlay for readability on bright photos */
+.bg-slideshow::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(
+    135deg,
+    rgba(0,0,0,0.62),
+    rgba(0,0,0,0.28)
+  );
+  z-index: 1;
+}
+
+/* Layout */
+.wrap{
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 28px 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.card{
+  width:min(560px, 100%);
+  background: rgba(255, 255, 255, 0.2); /* 20% transparency on second thought */
+  border: 1px solid rgba(255,255,255,0.55);
+  border-radius: 22px;
+  padding: 28px 22px;
+  box-shadow: var(--shadow);
+  text-align:center;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  animation: cardIn .5s ease-out both;
+}
+
+@keyframes cardIn{
+  from{ opacity:0; transform: translateY(12px); }
+  to  { opacity:1; transform: translateY(0); }
+}
+
+.badge{
+  width: 44px;
+  height: 44px;
+  display:inline-grid;
+  place-items:center;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.70);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.title{
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.8vw, 30px);
+  line-height: 1.15;
+}
+
+.title-emoji{ margin-right: 6px; }
+.name{ font-weight: 900; }
+
+.subtitle{
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.question{
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Buttons */
+.buttons{
+  display:flex;
+  gap: 12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top: 6px;
+}
+
+.btn{
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, opacity .2s ease;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+  outline: none;
+}
+
+.btn:active{ transform: scale(0.98); }
+
+.btn:focus-visible{
+  box-shadow: 0 0 0 6px var(--ring), 0 14px 30px rgba(0,0,0,0.12);
+}
+
+.btn-yes{
+  background: var(--yes);
+  color: #fff;
+}
+.btn-yes:hover{
+  background: var(--yesHover);
+  transform: translateY(-1px);
+}
+
+.btn-no{
+  background: var(--no);
+  color: #fff;
+}
+.btn-no:hover{
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Result */
+.result{
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255,240,244,0.95);
+  border: 1px solid rgba(255,59,107,0.18);
+  font-size: 16px;
+  display:none;
+  animation: popIn .25s ease-out both;
+}
+
+.result.show{ display:block; }
+
+@keyframes popIn{
+  from{ opacity:0; transform: translateY(6px); }
+  to  { opacity:1; transform: translateY(0); }
+}
+
+/* Notes */
+.note{
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: rgba(0,0,0,0.58);
+}
+
+.tiny{
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: rgba(0,0,0,0.52);
+}
+
+/* ✅ Fade out "No" button */
+.fade-out{
+  opacity:0;
+  transition: opacity 0.6s ease;
+  pointer-events:none;
+}
+
+/* Optional soften "No" after Yes */
+.soft-disable{
+  opacity: 0.55;
+}
+
+/* ✅ Slide-up reveal image */
+.slide-image{
+  width: 100%;
+  max-width: 380px;
+  margin: 18px auto 0;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  display:none;
+}
+
+/* Show image smoothly */
+.slide-image.show{
+  display:block;
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* Mobile polish */
+@media (max-width: 420px){
+  .btn{ width: 100%; }
+  .card{ padding: 24px 18px; }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Be My Valentine 💘</title>
+  <link rel="stylesheet" href="payStyle.css">
+</head>
+
+<body>
+  <!-- ✅ Background slideshow (replace these demo images in /img/) -->
+  <div class="bg-slideshow" aria-hidden="true">
+    <div class="bg-slide is-active" style="background-image:url('img/demo1.jpg')"></div>
+    <div class="bg-slide" style="background-image:url('img/demo2.jpeg')"></div>
+    <div class="bg-slide" style="background-image:url('img/demo3.jpeg')"></div>
+    <div class="bg-slide" style="background-image:url('img/demo4.jpeg')"></div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Valentine Card">
+      <div class="badge" aria-hidden="true">💘</div>
+
+      <h1 class="title">
+        <span class="title-emoji">💌</span>
+        <span class="name">Precious Hazeezat Yusuf</span>
+      </h1>
+
+      <p class="subtitle">
+        Babe, I’m not even doing plenty. I just needed you to see this. <br />
+        I made this quick page because you’re my person. <br />
+        So let me ask you properly…
+      </p>
+
+      <p class="question">
+        Will you be my Valentine? 💘
+      </p>
+
+      <div class="buttons">
+        <button class="btn btn-yes" id="yesBtn" type="button">Yes 😍</button>
+        <button class="btn btn-no" id="noBtn" type="button">No 🙈</button>
+      </div>
+
+      <div class="result" id="resultBox" role="status" aria-live="polite"></div>
+
+      <!-- ✅ Image that slides up after clicking YES (demo image) -->
+      <!-- Replace img/reveal.jpg with your own (or any image name you want) -->
+      <img
+        src="img/reveal.jpeg"
+        alt="A little us moment"
+        id="loveImage"
+        class="slide-image"
+        loading="lazy"
+      />
+
+      <p class="note">
+        (Tap “Yes” and read my message. No stress 😌)
+      </p>
+
+      <p class="tiny">
+        Made with love, small stubbornness, and plenty konji ❤️💦
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const resultBox = document.getElementById("resultBox");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const loveImage = document.getElementById("loveImage");
+
+    yesBtn.addEventListener("click", () => {
+      resultBox.classList.add("show");
+      resultBox.innerHTML =
+        "Yessss! 🥹❤️ Oya come here. <br/><br/>You already know I’m serious about you. " +
+        "I choose you—properly, proudly, and without stress. <br/><br/>Now text me: “Yes my Valentine 💘”";
+
+      // show + slide up image
+      loveImage.classList.add("show");
+
+      // optional: soften the No button after Yes
+      noBtn.classList.add("soft-disable");
+    });
+
+    noBtn.addEventListener("click", () => {
+      resultBox.classList.add("show");
+      resultBox.innerHTML =
+        "😌 This button is just for show, my love. You have only one option ❤️";
+
+      // fade out then remove
+      noBtn.classList.add("fade-out");
+      setTimeout(() => {
+        noBtn.style.display = "none";
+      }, 600);
+    });
+
+    // ✅ Background slideshow logic (smooth crossfade)
+    const slides = document.querySelectorAll(".bg-slide");
+    let current = 0;
+    const intervalMs = 3800; // smooth on phones
+
+    setInterval(() => {
+      slides[current].classList.remove("is-active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("is-active");
+    }, intervalMs);
+  </script>
+</body>
+</html>
